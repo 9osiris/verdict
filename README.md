@@ -37,7 +37,9 @@ verdict score run.jsonl -c checks.json
 
 verdict judge run.jsonl -r rubric.md --model gpt-4o-mini
   scores one trace with a judge model. reads the key from OPENAI_API_KEY
-  or --api-key, base url from OPENAI_BASE_URL or --base-url. exits 0 on
+  or --api-key, base url from OPENAI_BASE_URL or --base-url. --timeout
+  sets how long to wait on the judge call, in seconds (default 60), and
+  --json prints the score, verdict, and rationale as json. exits 0 on
   pass, 1 on fail, 2 when the judge call itself breaks.
 
 verdict bench ./traces -c checks.json
